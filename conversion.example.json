@@ -1,0 +1,25 @@
+{
+  "oqfConversion": "0.1",
+  "id": "ostrel_gates",
+  "label": "Ostrel Gates 2026 (fictitious supplier, fictitious prices)",
+  "supplier": "Ostrel Gates (fictitious)",
+  "language": "fr",
+  "sources": {
+    "computer": {
+      "description": "Export of the supplier's price system: one JSON file per range. Example only: this tariff has no computer description.",
+      "input": "sources/export/",
+      "command": ["my-converter", "--input", "{input}", "--package", "{package}", "--reader", "{reader}"]
+    },
+    "paper": [
+      { "file": "sources/ostrel-gates.pdf", "pages": "2-4", "subject": "Price list 2026: sliding gate, swing gate, motor kit" }
+    ],
+    "sheets": [],
+    "examples": [
+      { "file": "sources/quotes.md", "subject": "Six issued quotes with their totals" }
+    ]
+  },
+  "reader": "../../tools/reader",
+  "tolerance": 0,
+  "goals": { "components": true, "semantics": true, "simpleLabels": true },
+  "limits": { "rounds": 5 }
+}

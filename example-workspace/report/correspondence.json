@@ -1,0 +1,52 @@
+{
+  "correspondence": "0.1",
+  "language": "en",
+  "products": {
+    "gate_slide": {
+      "label": { "technical": "Sliding gate CS1", "simple": "Gate that slides sideways along the fence" },
+      "groups": [
+        { "id": "dimensions", "label": { "technical": "Dimensions", "simple": "Size of the gate" } },
+        { "id": "finish", "label": { "technical": "Finishes", "simple": "Colour and infill" } }
+      ],
+      "properties": {
+        "width": { "label": { "technical": "Clear width", "simple": "Free distance between the two pillars" }, "semantic": "dimension.width", "group": "dimensions" },
+        "height": { "label": { "technical": "Height", "simple": "Gate height" }, "semantic": "dimension.height", "group": "dimensions" },
+        "color": { "label": { "technical": "Colour", "simple": "Colour of the gate" }, "semantic": "color.frame", "group": "finish",
+                   "values": { "other_ral": { "label": { "technical": "Other RAL colour", "simple": "Any other colour of your choice" } } } },
+        "infill": { "label": { "technical": "Infill", "simple": "What fills the gate" }, "group": "finish",
+                    "values": {
+                      "slats": { "label": { "technical": "Aluminium slats", "simple": "Slats made of aluminium" } },
+                      "solid": { "label": { "technical": "Solid sheet", "simple": "Solid gate, no gaps" } } } }
+      },
+      "components": {
+        "motor": { "label": { "technical": "Motor kit", "simple": "A motor that opens the gate by itself" } }
+      }
+    },
+    "gate_swing": {
+      "label": { "technical": "Swing gate BT2", "simple": "Gate that opens like a door, by pivoting" },
+      "groups": [
+        { "id": "dimensions", "label": { "technical": "Dimensions", "simple": "Size of the gate" } },
+        { "id": "finish", "label": { "technical": "Finishes", "simple": "Colour" } }
+      ],
+      "properties": {
+        "width": { "label": { "technical": "Clear width", "simple": "Free distance between the two pillars" }, "semantic": "dimension.width", "group": "dimensions" },
+        "height": { "label": { "technical": "Height", "simple": "Gate height" }, "semantic": "dimension.height", "group": "dimensions" },
+        "color": { "label": { "technical": "Colour", "simple": "Colour of the gate" }, "semantic": "color.frame", "group": "finish",
+                   "values": { "other_ral": { "label": { "technical": "Other RAL colour", "simple": "Any other colour of your choice" } } } }
+      }
+    },
+    "motor_kit": {
+      "label": { "technical": "Motor kit", "simple": "A motor that opens and closes a gate by itself" },
+      "groups": [
+        { "id": "kit", "label": { "technical": "Kit", "simple": "The motor" } },
+        { "id": "accessories", "label": { "technical": "Accessories", "simple": "To go further" } }
+      ],
+      "properties": {
+        "gate_width": { "label": { "technical": "Width of the gate to motorise", "simple": "Width of the gate the motor has to move" }, "semantic": "dimension.width", "group": "kit" },
+        "model": { "label": { "technical": "Kit", "simple": "Size of the motor, depending on the gate width" }, "group": "kit" },
+        "photocells": { "label": { "technical": "Photocells (the pair)", "simple": "Safety cells that stop the gate if someone walks in front" }, "group": "accessories" },
+        "extra_remotes": { "label": { "technical": "Extra remote controls", "simple": "More remote controls" }, "group": "accessories" }
+      }
+    }
+  }
+}

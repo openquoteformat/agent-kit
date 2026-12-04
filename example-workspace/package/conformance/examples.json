@@ -1,0 +1,48 @@
+{
+  "oqf": "0.1",
+  "cases": [
+    { "id": "q_2026_0101",
+      "description": "Issued quote Q-2026-0101: sliding gate CS1 4000 x 1500, RAL 7016, slats, no motor kit.",
+      "input": { "product": "gate_slide", "values": { "width": 4000, "height": 1500, "color": "ral7016", "infill": "slats" } },
+      "expect": { "status": "ok", "unitTotal": "1960.00",
+        "lines": [ { "id": "base", "amount": "1960.00" } ] } },
+    { "id": "q_2026_0102",
+      "description": "Issued quote Q-2026-0102: sliding gate CS1 3400 x 1800, other RAL, solid sheet, motor kit M2 with photocells and 2 extra remote controls.",
+      "input": { "product": "gate_slide",
+                 "values": { "width": 3400, "height": 1800, "color": "other_ral", "infill": "solid" },
+                 "components": { "motor": [ { "product": "motor_kit", "values": { "model": "m2", "photocells": true, "extra_remotes": 2 } } ] } },
+      "expect": { "status": "ok", "unitTotal": "3650.00",
+        "lines": [
+          { "id": "base", "amount": "2160.00" },
+          { "id": "color", "amount": "180.00" },
+          { "id": "infill", "amount": "210.00" } ],
+        "components": { "motor": [ { "status": "ok", "unitTotal": "1100.00",
+          "lines": [
+            { "id": "model", "amount": "890.00" },
+            { "id": "photocells", "amount": "120.00" },
+            { "id": "extra_remotes", "amount": "90.00" } ] } ] } } },
+    { "id": "q_2026_0103",
+      "description": "Issued quote Q-2026-0103: swing gate BT2 3000 x 1200, RAL 9005.",
+      "input": { "product": "gate_swing", "values": { "width": 3000, "height": 1200, "color": "ral9005" } },
+      "expect": { "status": "ok", "unitTotal": "1420.00",
+        "lines": [ { "id": "base", "amount": "1420.00" } ] } },
+    { "id": "q_2026_0104",
+      "description": "Issued quote Q-2026-0104: swing gate BT2 3500 x 1600, other RAL.",
+      "input": { "product": "gate_swing", "values": { "width": 3500, "height": 1600, "color": "other_ral" } },
+      "expect": { "status": "ok", "unitTotal": "2230.00",
+        "lines": [
+          { "id": "base", "amount": "2050.00" },
+          { "id": "color", "amount": "180.00" } ] } },
+    { "id": "q_2026_0105",
+      "description": "Issued quote Q-2026-0105: motor kit M1 alone for a gate 3800 wide, 1 extra remote control.",
+      "input": { "product": "motor_kit", "values": { "gate_width": 3800, "model": "m1", "extra_remotes": 1 } },
+      "expect": { "status": "ok", "unitTotal": "735.00",
+        "lines": [
+          { "id": "model", "amount": "690.00" },
+          { "id": "extra_remotes", "amount": "45.00" } ] } },
+    { "id": "q_2026_0106",
+      "description": "Request Q-2026-0106, refused: kit M1 for a gate 4500 wide.",
+      "input": { "product": "motor_kit", "values": { "gate_width": 4500, "model": "m1" } },
+      "expect": { "messages": [ { "code": "rule", "rule": "m1_width", "severity": "error" } ] } }
+  ]
+}

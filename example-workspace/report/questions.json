@@ -1,0 +1,76 @@
+{
+  "questions": [
+    {
+      "id": "swing-motor",
+      "question": "The paper prices no motorisation for the swing gate (\"made-to-measure fitting, on quote\"): nothing was written for it. May the kits M1 and M2 be fitted to a swing gate, and at what price for the fitting?",
+      "about": "swing gate",
+      "recommended": 1,
+      "evidence": "paper tariff p. 3; kits p. 4",
+      "options": [
+        "No motorisation in the tariff for the swing gate (as converted)",
+        "The kits M1 and M2 may be ordered with it: give the price of the fitting"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "default-colour",
+      "question": "Two colours are marked standard. The package takes the first one listed, RAL 9005, as the default. Which one is the default of the supplier?",
+      "about": "colour",
+      "recommended": 1,
+      "evidence": "paper tariff p. 2 and p. 3: both marked \"(standard)\"",
+      "options": [
+        "Black RAL 9005 (as converted)",
+        "Anthracite grey RAL 7016"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "default-infill",
+      "question": "Slats are the only standard infill and were taken as the default. Is that right?",
+      "about": "infill",
+      "recommended": 1,
+      "evidence": "paper tariff p. 2: \"Aluminium slats (standard)\"",
+      "options": [
+        "Yes",
+        "No: there is no default, the choice is required"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "semantic-codes-missing",
+      "question": "The vocabulary has no code for the infill of a gate, the motor kit, its model, its photocells, its remote controls, nor for the RAL colours: they carry no semantic code. Should codes be proposed for the vocabulary?",
+      "about": "meaning",
+      "recommended": 1,
+      "evidence": "profiles/vocabulary.json",
+      "options": [
+        "Leave them without code (as converted)",
+        "Propose new codes to the vocabulary"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "kit-size-limits",
+      "question": "\"up to 4 000 mm\" and \"up to 5 000 mm\" are read as upper limits of the gate width. Nothing says what happens for a kit M2 on a gate under 4 000 mm: the package allows it. Is that right?",
+      "about": "motor kit",
+      "recommended": 1,
+      "evidence": "paper tariff p. 4; the sliding gate starts at 3 000 mm, the kit accepts widths from 2 000 mm",
+      "options": [
+        "Yes: M2 is allowed on any gate up to 5 000 mm (as converted)",
+        "No: M2 is for gates over 4 000 mm only"
+      ],
+      "status": "open"
+    },
+    {
+      "id": "gate-quantity",
+      "question": "Nothing in the paper says how several gates on one quote are priced: the package leaves the quantity to the reader (list price times quantity). Is there a quantity discount?",
+      "about": "quantity",
+      "recommended": 1,
+      "evidence": "paper tariff pp. 2-4: no mention",
+      "options": [
+        "No: list price times quantity (as converted)",
+        "Yes: give the rule"
+      ],
+      "status": "open"
+    }
+  ]
+}

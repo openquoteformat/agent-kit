@@ -1,0 +1,6 @@
+id;product;width;height;expected;source
+cs1-3000x1200;gate_slide;3000;1200;1 480,00;p. 2
+cs1-5000x1800;gate_slide;5000;1800;2 590,00;p. 2
+bt2-2000x1200;gate_swing;2000;1200;1 190,00;p. 3
+bt2-4000x1800;gate_swing;4000;1800;2 050,00;p. 3
+cs1-3500x1200;gate_slide;3500;1200;1 790,00;p. 2, column 4 000 (charged at the size above)

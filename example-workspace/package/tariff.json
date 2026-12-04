@@ -1,0 +1,562 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "ostrel_gates",
+    "version": "2026.1",
+    "label": "Ostrel Gates 2026 (fictitious supplier, fictitious prices)",
+    "validFrom": "2026-01-01",
+    "validTo": "2026-12-31",
+    "currency": "EUR",
+    "defaultLanguage": "en",
+    "languages": [
+      "en"
+    ],
+    "defaultDiscountCode": "portals",
+    "x-source": "paper tariff 2026, p. 1: validity and currency"
+  },
+  "supplier": {
+    "id": "ostrel",
+    "name": "Ostrel Gates (fictitious)"
+  },
+  "discountCodes": [
+    {
+      "id": "portals",
+      "label": "Gates",
+      "x-source": "paper tariff 2026, p. 1: discount family P"
+    },
+    {
+      "id": "motors",
+      "label": "Motorisation and motorisation accessories",
+      "x-source": "paper tariff 2026, p. 1: discount family M"
+    }
+  ],
+  "ranges": [
+    {
+      "id": "gates",
+      "label": "Gates",
+      "products": [
+        "gate_slide",
+        "gate_swing"
+      ]
+    },
+    {
+      "id": "motorisation",
+      "label": "Motorisation",
+      "products": [
+        "motor_kit"
+      ]
+    }
+  ],
+  "tables": {
+    "slide_base": {
+      "type": "grid",
+      "axes": [
+        {
+          "id": "height",
+          "values": [
+            1200,
+            1500,
+            1800
+          ],
+          "lookup": "ceil"
+        },
+        {
+          "id": "width",
+          "values": [
+            3000,
+            4000,
+            5000
+          ],
+          "lookup": "ceil"
+        }
+      ],
+      "values": [
+        [
+          "1480.00",
+          "1790.00",
+          "2140.00"
+        ],
+        [
+          "1620.00",
+          "1960.00",
+          "2340.00"
+        ],
+        [
+          "1790.00",
+          "2160.00",
+          "2590.00"
+        ]
+      ],
+      "x-source": "paper tariff 2026, p. 2, base price table; intermediate sizes are charged at the size above (lookup ceil)"
+    },
+    "swing_base": {
+      "type": "grid",
+      "axes": [
+        {
+          "id": "height",
+          "values": [
+            1200,
+            1500,
+            1800
+          ],
+          "lookup": "ceil"
+        },
+        {
+          "id": "width",
+          "values": [
+            2000,
+            3000,
+            4000
+          ],
+          "lookup": "ceil"
+        }
+      ],
+      "values": [
+        [
+          "1190.00",
+          "1420.00",
+          "1690.00"
+        ],
+        [
+          "1310.00",
+          "1560.00",
+          "1850.00"
+        ],
+        [
+          "1450.00",
+          "1730.00",
+          "2050.00"
+        ]
+      ],
+      "x-source": "paper tariff 2026, p. 3, base price table; intermediate sizes are charged at the size above (lookup ceil)"
+    }
+  },
+  "products": {
+    "gate_slide": {
+      "label": {
+        "en": {
+          "technical": "Sliding gate CS1",
+          "simple": "Gate that slides sideways along the fence"
+        }
+      },
+      "profile": "gate",
+      "visual": {
+        "type": "gate/sliding",
+        "width": "width",
+        "height": "height",
+        "leaves": "1",
+        "infill": "infill",
+        "color": { "ral": "match color { 'ral9005' => '9005'; 'ral7016' => '7016'; else => null }" }
+      },
+      "discountCode": "portals",
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "label": {
+            "en": {
+              "technical": "Clear width",
+              "simple": "Free distance between the two pillars"
+            }
+          },
+          "unit": "MMT",
+          "integer": true,
+          "min": 3000,
+          "max": 5000,
+          "required": true,
+          "x-source": "paper tariff 2026, p. 2: clear width from 3000 to 5000 mm",
+          "semantic": "dimension.width",
+          "group": "dimensions"
+        },
+        {
+          "id": "height",
+          "type": "number",
+          "label": {
+            "en": {
+              "technical": "Height",
+              "simple": "Gate height"
+            }
+          },
+          "unit": "MMT",
+          "integer": true,
+          "min": 1200,
+          "max": 1800,
+          "required": true,
+          "x-source": "paper tariff 2026, p. 2: height from 1200 to 1800 mm",
+          "semantic": "dimension.height",
+          "group": "dimensions"
+        },
+        {
+          "id": "color",
+          "type": "choice",
+          "label": {
+            "en": {
+              "technical": "Colour",
+              "simple": "Colour of the gate"
+            }
+          },
+          "default": "ral9005",
+          "values": [
+            {
+              "id": "ral9005",
+              "label": "Black RAL 9005",
+              "x-source": "paper tariff 2026, p. 2: standard colour, listed first"
+            },
+            {
+              "id": "ral7016",
+              "label": "Anthracite grey RAL 7016",
+              "x-source": "paper tariff 2026, p. 2: standard colour"
+            },
+            {
+              "id": "other_ral",
+              "label": {
+                "en": {
+                  "technical": "Other RAL colour",
+                  "simple": "Any other colour of your choice"
+                }
+              },
+              "price": "180.00",
+              "x-source": "paper tariff 2026, p. 2, colour options: other RAL, + 180.00"
+            }
+          ],
+          "semantic": "color.frame",
+          "group": "finish"
+        },
+        {
+          "id": "infill",
+          "type": "choice",
+          "label": {
+            "en": {
+              "technical": "Infill",
+              "simple": "What fills the gate"
+            }
+          },
+          "default": "slats",
+          "values": [
+            {
+              "id": "slats",
+              "label": {
+                "en": {
+                  "technical": "Aluminium slats",
+                  "simple": "Slats made of aluminium"
+                }
+              },
+              "x-source": "paper tariff 2026, p. 2: standard infill"
+            },
+            {
+              "id": "solid",
+              "label": {
+                "en": {
+                  "technical": "Solid sheet",
+                  "simple": "Solid gate, no gaps"
+                }
+              },
+              "price": "210.00",
+              "x-source": "paper tariff 2026, p. 2, infill options: solid sheet, + 210.00"
+            }
+          ],
+          "group": "finish"
+        }
+      ],
+      "components": [
+        {
+          "id": "motor",
+          "label": {
+            "en": {
+              "technical": "Motor kit",
+              "simple": "A motor that opens the gate by itself"
+            }
+          },
+          "accepts": [
+            "motor_kit"
+          ],
+          "min": 0,
+          "max": 1,
+          "bind": {
+            "gate_width": {
+              "expr": "width",
+              "locked": true
+            }
+          },
+          "x-source": "paper tariff 2026, p. 2: the motor kit is ordered with the gate; p. 4: the kit takes the width of the gate"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Sliding gate CS1",
+          "price": {
+            "grid": "slide_base",
+            "at": [
+              "height",
+              "width"
+            ]
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "dimensions",
+          "label": {
+            "en": {
+              "technical": "Dimensions",
+              "simple": "Size of the gate"
+            }
+          }
+        },
+        {
+          "id": "finish",
+          "label": {
+            "en": {
+              "technical": "Finishes",
+              "simple": "Colour and infill"
+            }
+          }
+        }
+      ]
+    },
+    "gate_swing": {
+      "label": {
+        "en": {
+          "technical": "Swing gate BT2",
+          "simple": "Gate that opens like a door, by pivoting"
+        }
+      },
+      "profile": "gate",
+      "visual": {
+        "type": "gate/swing",
+        "width": "width",
+        "height": "height",
+        "color": { "ral": "match color { 'ral9005' => '9005'; 'ral7016' => '7016'; else => null }" }
+      },
+      "discountCode": "portals",
+      "properties": [
+        {
+          "id": "width",
+          "type": "number",
+          "label": {
+            "en": {
+              "technical": "Clear width",
+              "simple": "Free distance between the two pillars"
+            }
+          },
+          "unit": "MMT",
+          "integer": true,
+          "min": 2000,
+          "max": 4000,
+          "required": true,
+          "x-source": "paper tariff 2026, p. 3: clear width from 2000 to 4000 mm",
+          "semantic": "dimension.width",
+          "group": "dimensions"
+        },
+        {
+          "id": "height",
+          "type": "number",
+          "label": {
+            "en": {
+              "technical": "Height",
+              "simple": "Gate height"
+            }
+          },
+          "unit": "MMT",
+          "integer": true,
+          "min": 1200,
+          "max": 1800,
+          "required": true,
+          "x-source": "paper tariff 2026, p. 3: height from 1200 to 1800 mm",
+          "semantic": "dimension.height",
+          "group": "dimensions"
+        },
+        {
+          "id": "color",
+          "type": "choice",
+          "label": {
+            "en": {
+              "technical": "Colour",
+              "simple": "Colour of the gate"
+            }
+          },
+          "default": "ral9005",
+          "values": [
+            {
+              "id": "ral9005",
+              "label": "Black RAL 9005",
+              "x-source": "paper tariff 2026, p. 3: standard colour, listed first"
+            },
+            {
+              "id": "ral7016",
+              "label": "Anthracite grey RAL 7016",
+              "x-source": "paper tariff 2026, p. 3: standard colour"
+            },
+            {
+              "id": "other_ral",
+              "label": {
+                "en": {
+                  "technical": "Other RAL colour",
+                  "simple": "Any other colour of your choice"
+                }
+              },
+              "price": "180.00",
+              "x-source": "paper tariff 2026, p. 3, colour options: other RAL, + 180.00"
+            }
+          ],
+          "semantic": "color.frame",
+          "group": "finish"
+        }
+      ],
+      "lines": [
+        {
+          "id": "base",
+          "kind": "base",
+          "label": "Swing gate BT2",
+          "price": {
+            "grid": "swing_base",
+            "at": [
+              "height",
+              "width"
+            ]
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "dimensions",
+          "label": {
+            "en": {
+              "technical": "Dimensions",
+              "simple": "Size of the gate"
+            }
+          }
+        },
+        {
+          "id": "finish",
+          "label": {
+            "en": {
+              "technical": "Finishes",
+              "simple": "Colour"
+            }
+          }
+        }
+      ]
+    },
+    "motor_kit": {
+      "label": {
+        "en": {
+          "technical": "Motor kit",
+          "simple": "A motor that opens and closes a gate by itself"
+        }
+      },
+      "discountCode": "motors",
+      "properties": [
+        {
+          "id": "gate_width",
+          "type": "number",
+          "label": {
+            "en": {
+              "technical": "Width of the gate to motorise",
+              "simple": "Width of the gate the motor has to move"
+            }
+          },
+          "unit": "MMT",
+          "integer": true,
+          "min": 2000,
+          "max": 5000,
+          "required": true,
+          "x-source": "paper tariff 2026, p. 4: gate width given at order, from 2000 to 5000 mm",
+          "semantic": "dimension.width",
+          "group": "kit"
+        },
+        {
+          "id": "model",
+          "type": "choice",
+          "label": {
+            "en": {
+              "technical": "Kit",
+              "simple": "Size of the motor, depending on the gate width"
+            }
+          },
+          "required": true,
+          "values": [
+            {
+              "id": "m1",
+              "label": "Kit M1",
+              "price": "690.00",
+              "x-source": "paper tariff 2026, p. 4, motor kit table: M1, 690.00"
+            },
+            {
+              "id": "m2",
+              "label": "Kit M2",
+              "price": "890.00",
+              "x-source": "paper tariff 2026, p. 4, motor kit table: M2, 890.00"
+            }
+          ],
+          "group": "kit"
+        },
+        {
+          "id": "photocells",
+          "type": "boolean",
+          "label": {
+            "en": {
+              "technical": "Photocells (the pair)",
+              "simple": "Safety cells that stop the gate if someone walks in front"
+            }
+          },
+          "price": "120.00",
+          "x-source": "paper tariff 2026, p. 4, kit accessories: photocells, + 120.00",
+          "group": "accessories"
+        },
+        {
+          "id": "extra_remotes",
+          "type": "number",
+          "label": {
+            "en": {
+              "technical": "Extra remote controls",
+              "simple": "More remote controls"
+            }
+          },
+          "integer": true,
+          "min": 0,
+          "max": 4,
+          "default": 0,
+          "price": {
+            "rate": "45.00",
+            "quantity": "extra_remotes"
+          },
+          "x-source": "paper tariff 2026, p. 4, kit accessories: extra remote control, 45.00 each, 4 at most",
+          "group": "accessories"
+        }
+      ],
+      "rules": [
+        {
+          "id": "m1_width",
+          "when": "model == 'm1' and gate_width > 4000",
+          "effect": "forbid",
+          "on": "model",
+          "message": "The kit M1 does not suit a gate wider than 4 000 mm.",
+          "x-source": "paper tariff 2026, p. 4: kit M1 for gates up to 4000 mm wide"
+        }
+      ],
+      "groups": [
+        {
+          "id": "kit",
+          "label": {
+            "en": {
+              "technical": "Kit",
+              "simple": "The motor"
+            }
+          }
+        },
+        {
+          "id": "accessories",
+          "label": {
+            "en": {
+              "technical": "Accessories",
+              "simple": "To go further"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

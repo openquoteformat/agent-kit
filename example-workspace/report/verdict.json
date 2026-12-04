@@ -1,0 +1,31 @@
+{
+  "verdict": "success",
+  "valid": true,
+  "errors": 0,
+  "warnings": 0,
+  "cases": {
+    "files": 1,
+    "passed": 6,
+    "failed": 0
+  },
+  "reasons": [],
+  "leftOut": [
+    {
+      "what": "Motorisation of the swing gate",
+      "why": "the paper gives no price and no rule (on quote)"
+    },
+    {
+      "what": "Semantic codes for infill, motor kit, kit model, accessories and RAL colours",
+      "why": "not in the vocabulary"
+    }
+  ],
+  "questions": [
+    "Swing gate motor (paper tariff p. 3): no price, no rule; may kits M1 and M2 be fitted to a swing gate, and at what price?",
+    "Default colour (pp. 2 and 3): RAL 9005 and RAL 7016 are both standard; which is the default?",
+    "Default infill (p. 2): slats is the only standard infill, taken as the default; confirm.",
+    "Semantic codes missing in the vocabulary for infill, motor kit, kit model, accessories and RAL colours.",
+    "Kit M1 and M2 limits (p. 4): read as upper limits of the gate width; M2 on a gate under 4000 mm is allowed, confirm.",
+    "Quantity: nothing says how several gates on one quote are priced."
+  ],
+  "rounds": 0
+}

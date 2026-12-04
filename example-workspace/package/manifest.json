@@ -1,0 +1,17 @@
+{
+  "oqf": "0.1",
+  "tariff": {
+    "id": "ostrel_gates",
+    "version": "2026.1"
+  },
+  "files": [
+    {
+      "path": "conformance/examples.json",
+      "sha256": "409c3598017966a1a30d3c7a9ab85453fd116169116a46da14e8393cb32dd1f2"
+    },
+    {
+      "path": "tariff.json",
+      "sha256": "0f5b31ce049899b373ff8e6ad99a7aba27244b1af62619490e9837a7efab207d"
+    }
+  ]
+}
