@@ -33,6 +33,7 @@ Python 3 and `pdftotext` (poppler) are needed only to convert PDFs; the example 
 
 Dual licence: **AGPL-3.0-only** ([LICENSE](LICENSE)) and a **commercial licence** for organisations that want to use the code in closed-source products or services without the AGPL obligations ([COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md)). Personal use and small open-source projects stay free under the AGPL. Contributions require a `Signed-off-by` line, see [CONTRIBUTING.md](CONTRIBUTING.md). The specification itself is separate and free to implement.
 
+For AI coding agents that develop this repository: [AGENTS.md](AGENTS.md).
 
 ---
 
@@ -47,6 +48,7 @@ The principle is the one of [the guide on AI-assisted authoring](https://github.
 | Path | Role |
 |---|---|
 | [CONVERSION-AGENTS.md](CONVERSION-AGENTS.md) | Project instructions for an agent working in a conversion workspace (copied there as `AGENTS.md`): role, firm rules, tools, how to finish |
+| [AGENTS.md](AGENTS.md) | Guide for coding agents that develop this repository |
 | [skills/convert-tariff/SKILL.md](skills/convert-tariff/SKILL.md) | The skill: the whole autonomous run, step 0 to step 6, then the discussion with a person, step 7 |
 | [skills/convert-tariff/modeling.md](skills/convert-tariff/modeling.md) | Reference for step 2: descriptions with variants, nested ranges, weights, performances and certifications, eco-contribution per scheme, tax category, visual descriptor from the profile, and how to restructure a badly organised tariff |
 | [conversion.schema.json](conversion.schema.json), [conversion.example.json](conversion.example.json) | The per-tariff configuration `conversion.json` (JSON Schema, draft 2020-12) and a fictitious example |

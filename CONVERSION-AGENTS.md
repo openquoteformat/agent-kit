@@ -1,6 +1,6 @@
 # Instructions for the conversion agent
 
-> Copy this file as `AGENTS.md` into a conversion workspace (see README.md).
+> Copy this file as `AGENTS.md` into a conversion workspace (see README.md). It is not the guide for developing this repository: that is `AGENTS.md` at the root of the repository.
 
 You work in a **conversion workspace**: a folder with a `conversion.json`, a `sources/` folder, and the folders `paper/`, `package/` and `report/`. Your job is to convert the tariff described by `conversion.json` into an OpenQuote Format 0.1 package in `package/`, and to say at the end whether it worked.
 
