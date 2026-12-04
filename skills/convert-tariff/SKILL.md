@@ -26,7 +26,7 @@ The method is the one of `guides/ai-assisted-authoring.md`: **you propose, the p
 
 - `WORKSPACE`: the folder that holds `conversion.json` (your working directory unless told otherwise).
 - `READER`: `reader` of `conversion.json` (relative to `WORKSPACE`). It holds `bin/oqf.js` and `scripts/make-manifest.js`.
-- `ROOT`: `READER/../..`, the folder that holds the three sibling repositories `spec/`, `tools/` and `agent-kit/`. `KIT`: `ROOT/agent-kit`. The tools are in `KIT/tools/`. The specification is in `ROOT/spec/spec/0.1/`, the examples in `ROOT/spec/examples/`, the vocabulary of semantic codes in `ROOT/spec/profiles/vocabulary.json`, the schemas in `ROOT/spec/schemas/0.1/`.
+- `ROOT`: `READER/../..`, the folder that holds the three sibling repositories `spec/`, `tools/` and `agent-kit/`. `KIT`: `ROOT/agent-kit`. The tools are in `KIT/tools/`. The specification is in `ROOT/spec/spec/0.1/en/`, the examples in `ROOT/spec/examples/`, the vocabulary of semantic codes in `ROOT/spec/profiles/vocabulary.json`, the schemas in `ROOT/spec/schemas/0.1/`.
 - `oqf` below means `node READER/bin/oqf.js`.
 
 ## Questions
@@ -60,7 +60,7 @@ If there is no PDF, go to step 2.
 
 **With a converter** (`sources.computer.command`): replace `{input}` by `sources.computer.input`, `{package}` by `WORKSPACE/package`, `{reader}` by `READER` (absolute paths), run the command from `WORKSPACE`. It must write a package (directory with `manifest.json`, `tariff.json`, and its cases in `conformance/`). If the command fails or writes no package, stop: `VERDICT: FAILED`, with its error. Then read the paper Markdown only for step 4 and step 5. You never edit what the converter wrote.
 
-**Without a converter**: write the package yourself from the Markdown (and the spreadsheets: prices, limits and rules come from the computer or spreadsheet source when there is one; names, structure and meaning from the paper). Read first `ROOT/spec/spec/0.1/oqf-0.1.md`, `ROOT/spec/examples/pergola/tariff.json` and `ROOT/spec/guides/ai-assisted-authoring.md`. Follow its method, in this order: inventory, skeleton, properties and values, rules, prices.
+**Without a converter**: write the package yourself from the Markdown (and the spreadsheets: prices, limits and rules come from the computer or spreadsheet source when there is one; names, structure and meaning from the paper). Read first `ROOT/spec/spec/0.1/en/oqf-0.1.md`, `ROOT/spec/examples/pergola/tariff.json` and `ROOT/spec/guides/ai-assisted-authoring.md`. Follow its method, in this order: inventory, skeleton, properties and values, rules, prices.
 - `package/tariff.json`. Ids from the trade wording (`gate_slide`, `motor_kit`), never from positions in a source. Labels at this stage are the plain wording of the source; the correspondence of step 4 adds the rest.
 - A thing that has its own options or limits, or is also sold alone, is a **component** (a product in the product, with `bind` for what follows the parent). A simple accessory priced in the parent is an option (a property with a price). Use a component when `goals.components` is true and the paper shows one.
 - **Restructure a badly organised paper.** A product sold as an "option" (a zip screen offered inside a pergola tariff, an option whose choices contain other options) is modelled as a component, not copied flat. `modeling.md` section 7 (beside this file, or `KIT/skills/convert-tariff/modeling.md`) says when to do it, when not to, and gives a small example. The cases still decide: if they cannot prove the restructured layout, keep the flat one and ask.

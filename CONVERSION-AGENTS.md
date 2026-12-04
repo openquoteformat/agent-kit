@@ -27,7 +27,7 @@ Write them when the source gives them (details and examples: `skills/convert-tar
 - The reference reader, named by `reader` in `conversion.json`: `node <reader>/bin/oqf.js validate | eval | test | bench | verdict`.
 - The viewer, to show the tariff to a person: `node <reader>/../viewer/bin/oqf-view.js package`.
 - The kit tools, in `<reader>/../../agent-kit/tools/`: `check_conversion.mjs`, `paper_to_text.py`, `check_markdown_numbers.py`, `check_sources.mjs`, `apply_correspondence.mjs`, `reconcile_numbers.mjs`, `questions.mjs`, `check_package.mjs` (warnings on descriptions, eco lines, weights, visual, options that are really products).
-- The specification, the examples and the vocabulary, in `<reader>/../../spec/spec/0.1/`, `<reader>/../../spec/examples/`, `<reader>/../../spec/profiles/vocabulary.json`.
+- The specification, the examples and the vocabulary, in `<reader>/../../spec/spec/0.1/en/`, `<reader>/../../spec/examples/`, `<reader>/../../spec/profiles/vocabulary.json`.
 
 ## How to finish
 
